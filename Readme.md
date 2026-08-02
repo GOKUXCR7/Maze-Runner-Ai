@@ -1,500 +1,281 @@
-\# 🧩 Maze Runner AI
+🧩 Maze Runner AI
 
+An Interactive Maze Solver using Q Learning Python and Pygame
 
+📖 Overview
 
-\### An Interactive Maze Solver using \*\*Q-Learning\*\*, \*\*Python\*\*, and \*\*Pygame\*\*
+Maze Runner AI is an interactive reinforcement learning project that demonstrates how a Q Learning agent learns to solve randomly generated mazes through trial and error
 
+The project combines
 
+🎮 A fully interactive Pygame visualization
 
+🤖 Reinforcement Learning using Q Learning
 
+📊 Live training statistics
 
+🔥 Animated player movement and particle effects
 
+📈 Automatic graph generation after training
 
+💾 Saving and loading of learned Q Tables
 
+The application allows users to
 
-\\
+Play the maze manually
 
+Watch the AI learn
 
+Watch the trained AI solve the maze
 
-\---
+Replay the best path found during training
 
+Compare the learned path against the optimal BFS solution
 
+✨ Features
 
-\## 📖 Overview
+🎮 Interactive Modes
 
+Human Play
 
+AI Play Greedy Policy
 
-Maze Runner AI is an interactive reinforcement learning project that demonstrates how a \*\*Q-Learning agent\*\* learns to solve randomly generated mazes through trial and error.
+Training Mode
 
+Replay Best Solution
 
+🧠 Reinforcement Learning
 
-The project combines:
+Implemented using Tabular Q Learning
 
+Features include
 
+Epsilon Greedy Exploration
 
-\* 🎮 A fully interactive \*\*Pygame visualization\*\*
+Learning Rate Alpha
 
-\* 🤖 Reinforcement Learning using \*\*Q-Learning\*\*
+Discount Factor Gamma
 
-\* 📊 Live training statistics
+Automatic Epsilon Decay
 
-\* 🔥 Animated player movement and particle effects
+Reward Shaping
 
-\* 📈 Automatic graph generation after training
+Wall Collision Penalties
 
-\* 💾 Saving and loading of learned Q-Tables
+Goal Rewards
 
+Shortest Path Encouragement
 
+🧩 Maze Generation
 
-The application allows users to: 
+Random mazes are generated using
 
+Recursive Backtracking Depth First Search
 
+Every generated maze is guaranteed to have a valid path from start to finish
 
-\* Play the maze manually
+Supported maze sizes
 
-\* Watch the AI learn
+🎨 Visualization
 
-\* Watch the trained AI solve the maze
+The project contains multiple animated visual effects including
 
-\* Replay the best path found during training
+Smooth player interpolation
 
-\* Compare the learned path against the optimal BFS solution
+Animated glowing player
 
+Goal pulse animation
 
+Particle explosion on success
 
-\---
+Motion trail
 
+Animated menu
 
+Gradient background
 
-\# ✨ Features
+Dynamic HUD
 
+Live Q Value visualization
 
+Heatmap visualization
 
-\## 🎮 Interactive Modes
+📊 Statistics Generated
 
+After training the program automatically exports
 
+Training Metrics CSV
 
-\* Human Play
+Q Table
 
-\* AI Play (Greedy Policy)
+Performance Graphs
 
-\* Training Mode
+Graphs include
 
-\* Replay Best Solution
+Reward Curve
 
+Success Rate
 
+Steps Per Episode
 
-\---
+Epsilon Decay
 
+Q Value Heatmap
 
+Path Length Comparison
 
-\## 🧠 Reinforcement Learning
+🎮 Controls
 
+Start Training
 
+Human Mode
 
-Implemented using \*\*Tabular Q-Learning\*\*
+AI Play
 
+Replay Best Path
 
+Reset
 
-Features include:
+Pause
 
+Toggle Grid
 
+Show Q Values
 
-\* Epsilon-Greedy Exploration
+Toggle Heatmap
 
-\* Learning Rate (Alpha)
+Toggle FPS
 
-\* Discount Factor (Gamma)
+Increase Decrease Training Speed
 
-\* Automatic Epsilon Decay
+Return to Menu
 
-\* Reward Shaping
+🧠 Q Learning Formula
 
-\* Wall Collision Penalties
-
-\* Goal Rewards
-
-\* Shortest Path Encouragement
-
-
-
-\---
-
-
-
-\## 🧩 Maze Generation
-
-
-
-Random mazes are generated using:
-
-
-
-\*\*Recursive Backtracking (Depth First Search)\*\*
-
-
-
-Every generated maze is guaranteed to have a valid path from start to finish.
-
-
-
-Supported maze sizes:
-
-
-
-\* 10 × 10
-
-\* 15 × 15
-
-\* 20 × 20
-
-
-
-\---
-
-
-
-\## 🎨 Visualization
-
-
-
-The project contains multiple animated visual effects including:
-
-
-
-\* Smooth player interpolation
-
-\* Animated glowing player
-
-\* Goal pulse animation
-
-\* Particle explosion on success
-
-\* Motion trail
-
-\* Animated menu
-
-\* Gradient background
-
-\* Dynamic HUD
-
-\* Live Q-Value visualization
-
-\* Heatmap visualization
-
-
-
-\---
-
-
-
-\## 📊 Statistics Generated
-
-
-
-After training, the program automatically exports:
-
-
-
-\* Training Metrics (CSV)
-
-\* Q-Table
-
-\* Performance Graphs
-
-
-
-Graphs include:
-
-
-
-\* Reward Curve
-
-\* Success Rate
-
-\* Steps Per Episode
-
-\* Epsilon Decay
-
-\* Q-Value Heatmap
-
-\* Path Length Comparison
-
-
-
-\---
-
-
-
-\# 🎮 Controls
-
-
-
-| Key       | Action                           |
-
-| --------- | -------------------------------- |
-
-| \*\*T\*\*     | Start Training                   |
-
-| \*\*H\*\*     | Human Mode                       |
-
-| \*\*P\*\*     | AI Play                          |
-
-| \*\*B\*\*     | Replay Best Path                 |
-
-| \*\*R\*\*     | Reset                            |
-
-| \*\*SPACE\*\* | Pause                            |
-
-| \*\*G\*\*     | Toggle Grid                      |
-
-| \*\*Q\*\*     | Show Q Values                    |
-
-| \*\*M\*\*     | Toggle Heatmap                   |
-
-| \*\*F\*\*     | Toggle FPS                       |
-
-| \*\*+ / -\*\* | Increase/Decrease Training Speed |
-
-| \*\*ESC\*\*   | Return to Menu                   |
-
-
-
-\---
-
-
-
-\# 🧠 Q-Learning Formula
-
-
-
-The agent updates its Q-values using:
-
-
-
-\[
-
-Q(s,a) = Q(s,a) + \\alpha \\left( r + \\gamma \\max Q(s',a') - Q(s,a) \\right)
-
-]
-
-
+The agent updates its Q values using
 
 where
 
+Alpha Learning Rate
 
+Gamma Discount Factor
 
-\* \*\*α\*\* = Learning Rate
+Reward
 
-\* \*\*γ\*\* = Discount Factor
+Current State
 
-\* \*\*r\*\* = Reward
+Action
 
-\* \*\*s\*\* = Current State
+📊 Training Outputs
 
-\* \*\*a\*\* = Action
+After training completes the following files are automatically created
 
-
-
-\---
-
-
-
-\# 📊 Training Outputs
-
-
-
-After training completes, the following files are automatically created:
-
-
-
-```text
-
-maze\_runner\_output/
-
-```
-
-
-
-\### metrics.csv
-
-
+Metrics CSV
 
 Stores
 
+Episode
 
+Reward
 
-\* Episode
+Steps
 
-\* Reward
+Success
 
-\* Steps
+Wall Hits
 
-\* Success
+Epsilon
 
-\* Wall Hits
+Q Updates
 
-\* Epsilon
+Exploration Rate
 
-\* Q Updates
-
-\* Exploration Rate
-
-
-
-\---
-
-
-
-\### graphs.png
-
-
+Graphs PNG
 
 Contains
 
+Reward Curve
 
+Success Rate
 
-\* Reward Curve
+Epsilon Decay
 
-\* Success Rate
+Q Heatmap
 
-\* Epsilon Decay
+Path Comparison
 
-\* Q Heatmap
+Steps per Episode
 
-\* Path Comparison
+Q Table NPY
 
-\* Steps per Episode
+Serialized Q Table that stores the learned policy
 
+🚀 Technologies Used
 
+Python
 
-\---
+Pygame
 
+NumPy
 
+Matplotlib
 
-\### q\_table.npy
+💡 Future Improvements
 
+Deep Q Network
 
+Multiple RL Algorithms
 
-Serialized Q-table that stores the learned policy.
+Maze Editor
 
+Random Obstacles
 
+Multiple Goals
 
-\---
+Save Load Game
 
+Custom Maze Import
 
+TensorBoard Integration
 
-\# 🚀 Technologies Used
+GPU Acceleration
 
+Visualization
 
+Multi Agent Reinforcement Learning
 
-\* Python 3.12+
+🤝 Contributing
 
-\* Pygame
+Contributions are welcome
 
-\* NumPy
+Feel free to
 
-\* Matplotlib
+Fork the repository
 
+Create a feature branch
 
+Commit your changes
 
-\---
+Open a Pull Request
 
+👨‍💻 Author
 
+Prince Kumar Singh
 
-\# 💡 Future Improvements
-
-
-
-\* Deep Q Network (DQN)
-
-\* Multiple RL Algorithms
-
-\* Maze Editor
-
-\* Random Obstacles
-
-\* Multiple Goals
-
-\* Save/Load Game
-
-\* Custom Maze Import
-
-\* TensorBoard Integration
-
-\* GPU Acceleration
-
-\* 3D Visualization
-
-\* Multi-Agent Reinforcement Learning
-
-
-
-\---
-
-
-
-\# 🤝 Contributing
-
-
-
-Contributions are welcome.
-
-
-
-Feel free to:
-
-
-
-\* Fork the repository
-
-\* Create a feature branch
-
-\* Commit your changes
-
-\* Open a Pull Request
-
-
-
-\#
-
-
-
-\---
-
-
-
-\# 👨‍💻 Author
-
-
-
-\*\*Prince Kumar Singh\*\*
-
-
-
-B.Tech Computer Science Engineering (AI \& ML)
-
-
+BTech Computer Science Engineering AI ML
 
 Parul University
 
+Interests
 
+Artificial Intelligence
 
-Interests:
+Machine Learning
 
+Reinforcement Learning
 
+Python Development
 
-\* Artificial Intelligence
+Computer Vision
 
-\* Machine Learning
-
-\* Reinforcement Learning
-
-\* Python Development
-
-\* Computer Vision
-
-\* Game Development
-
-
-
+Game Development
